@@ -12,7 +12,7 @@ from app.services.edges import generate_edges
 from app.services.summaries import run_summary_pipeline
 from app.services.vectorstore import index_nodes
 from app.services.content import get_node_code
-mcp = FastMCP("RepoLens-MCP", host="127.0.0.1", port=8765)
+mcp = FastMCP("RepoLens-MCP", host="0.0.0.0", port=8765)
 
 @mcp.tool()
 def answer_query(path:str,query:str,deepThink:bool):
