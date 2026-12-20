@@ -1,0 +1,13 @@
+services:
+  repolens:
+    build:
+      context: .
+      dockerfile: Dockerfile.mcp
+    command: ["python","mcp_server.py"]
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - ./out:/app/out
+      - ./_models:/app/_models
+      - ${REPOS_DIR:-/home/akanish/agentic_ai_infra/}:/repos
+    restart: unless-stopped
