@@ -21,10 +21,10 @@ Beyond structural visibility, the integration of a query engine backed by exact 
 ### Running the MCP server
 RepoLens also ships with an MCP (Model Context Protocol) server, so MCP-compatible agents and tools can query the repository directly.
 
-- Follow the setup steps above (`uv sync` and activate the virtual environment)
-- Launch RepoLens once and complete the initial setup (the MCP server expects this to be done)
-- Run `python mcp_server.py` to launch the server. It uses the streamable-http transport and listens on `127.0.0.1:8765`
-- Use `mcp_client.py` to connect to the server as a client(Provides an interface to test the various tools of the mcp server)
+- Have docker desktop installed
+- If you've a cuda gpu, set it up accordingly(setup nvidia-ctk post that set the default docker runtime to nvidia)
+- Run `docker compose -f docker-compose-mcp.yml up --build`(the first time, from the second time onwards omit --build)
+- The MCP server would be running at localhost:8765
 
 ## Working of RepoLens
 `RepoLens` is built as a pipeline that turns a raw GitHub repository into a navigable, explainable knowledge graph of the codebase. Here's a breakdown of how each stage works.
