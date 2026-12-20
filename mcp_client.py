@@ -22,7 +22,7 @@ async def main():
                 await session.initialize()
                 tools = await session.list_tools()
                 print([t.name for t in tools.tools])
-                result = await session.call_tool("answer_query", {"path": "/home/akanish/agentic_ai_infra/dev_agent", "query":"How does this agent decide which tasks require the entire harness or which ones can be solved using an llm","deepThink":False},read_timeout_seconds=timedelta(minutes=25))
+                result = await session.call_tool("answer_query", {"path": "/repos/dev_agent/", "query":"How does this agent decide which tasks require the entire harness or which ones can be solved using an llm","deepThink":False},read_timeout_seconds=timedelta(minutes=25))
                 #result = await session.call_tool("get_code",{"node_id":"abcc0f","path":"/home/akanish/agentic_ai_infra/dev_agent"})
                 #result = await session.call_tool("get_dependencies",{"node_id":"333968","path":"/home/akanish/agentic_ai_infra/dev_agent"})
                 print(result.content[0].text)
