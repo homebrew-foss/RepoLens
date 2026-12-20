@@ -12,8 +12,13 @@ from app.services.edges import generate_edges
 from app.services.summaries import run_summary_pipeline
 from app.services.vectorstore import index_nodes
 from app.services.content import get_node_code
-mcp = FastMCP("RepoLens-MCP", host="127.0.0.1", port=8765)
+mcp = FastMCP("RepoLens-MCP", host="0.0.0.0", port=8765)
 
+def check_if_configured():
+    if not os.path.exists("./out/state.json"):
+        return False
+
+    return True
 @mcp.tool()
 def answer_query(path:str,query:str,deepThink:bool):
     """
@@ -21,6 +26,8 @@ def answer_query(path:str,query:str,deepThink:bool):
     ARGS: path, query, deepThink
     RETURNS: dict containing the answer under "answer" key and info regarding relevant under the nodes key
     """
+    if not check_if_configured():
+        return {"info":"RepoLens hasn't been configured, launch it manually and configure it there."}
     if not os.path.exists(path):
         return {"info":"Couldn't find the project..."}
     repo = Path(os.path.join(path,"repolens"))
