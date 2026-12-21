@@ -23,8 +23,10 @@ RepoLens also ships with an MCP (Model Context Protocol) server, so MCP-compatib
 
 - Have docker desktop installed
 - If you've a cuda gpu, set it up accordingly(setup nvidia-ctk post that set the default docker runtime to nvidia)
-- Run `docker compose -f docker-compose-mcp.yml up --build`(the first time, from the second time onwards omit --build)
-- The MCP server would be running at localhost:8765
+- Run `REPOS_DIR=path docker compose -f docker-compose-mcp.yml up --build -d`(the first time, from the second time onwards omit --build)
+- Here the `path` refers to the **absolute** path to the folder containing your project
+- When calling any tools of this mcp server specify the path as `/repos/project_name`
+- The MCP server would be running at localhost:8765 and is only accessible by the host machine by default(If you want to modify that feel free to modify the host section of docker-compose-mcp.yml).
 
 ## Working of RepoLens
 `RepoLens` is built as a pipeline that turns a raw GitHub repository into a navigable, explainable knowledge graph of the codebase. Here's a breakdown of how each stage works.
