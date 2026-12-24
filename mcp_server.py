@@ -20,10 +20,10 @@ def check_if_configured():
 
     return True
 @mcp.tool()
-def answer_query(path:str,query:str,deepThink:bool):
+def answer_query(path:str,query:str,deepThink:bool,rebuild:bool=False):
     """
     Answers questions with respect to a project/repo along with citations
-    ARGS: path, query, deepThink
+    ARGS: path, query, deepThink, rebuild
     RETURNS: dict containing the answer under "answer" key and info regarding relevant under the nodes key
     """
     if not check_if_configured():
@@ -33,7 +33,7 @@ def answer_query(path:str,query:str,deepThink:bool):
     repo = Path(os.path.join(path,"repolens"))
     if not os.path.exists(os.path.join("out","state.json")):
         return {"info":"RepoLens setup incomplete... Launch RepoLens and complete setup"}
-    if not os.path.exists(repo):
+    if not os.path.exists(repo) or rebuild:
         folder = _validate_local_folder(path)
         state.repo_path = folder
         state.write_repo_state({
