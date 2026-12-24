@@ -20,7 +20,8 @@ Beyond structural visibility, the integration of a query engine backed by exact 
 
 ### Running the MCP server
 RepoLens also ships with an MCP (Model Context Protocol) server, so MCP-compatible agents and tools can query the repository directly.
-
+- First run `uvicorn main:app --host 0.0.0.0 --port 5000`, you don't have to do this every time
+- Complete the setup there, post that you may proceed with the remainder steps
 - Have docker desktop installed
 - If you've a cuda gpu, set it up accordingly(setup nvidia-ctk post that set the default docker runtime to nvidia)
 - Run `REPOS_DIR=path docker compose -f docker-compose-mcp.yml up --build -d`(the first time, from the second time onwards omit --build)
